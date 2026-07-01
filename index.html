@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>🔮 塔罗占卜</title>
+<style>
+  body {
+    font-family: "Microsoft YaHei","PingFang SC",sans-serif;
+    background: #1a1028;
+    color: #f0e6d3;
+    text-align: center;
+    padding: 24px 12px;
+  }
+  h1 { color:#c9a84c; margin-bottom:6px; }
+  .tip { color:#998066; font-size:13px; margin-bottom:18px; }
+  button {
+    background:#c9a84c; color:#1a1028; border:none;
+    border-radius:8px; padding:14px 28px;
+    font-size:17px; cursor:pointer;
+  }
+  button:active { opacity:.7; }
+  .cards { display:flex; flex-direction:column; align-items:center; gap:14px; margin-top:20px; }
+  .card {
+    background:#2d1f4a; border:2px solid #c9a84c;
+    border-radius:14px; padding:16px; width:92%; max-width:360px;
+  }
+  .card img {
+    width:110px; height:auto; border-radius:8px;
+    border:1px solid #c9a84c; margin-bottom:8px;
+  }
+  .card h2 { color:#c9a84c; font-size:15px; margin:4px 0 6px; }
+  .card p { font-size:13px; line-height:1.6; color:#ddd0ee; }
+</style>
+</head>
+<body>
+
+<h1>🔮 塔罗占卜</h1>
+<p class="tip">静心默念你的问题，点击下方按钮抽三张牌</p>
+<button onclick="drawCards()">✨ 抽取三张塔罗牌 ✨</button>
+
+<div class="cards" id="box"></div>
+
+<script>
+// ===== 塔罗牌数据（大阿卡纳22张 + 国内可访问图床）=====
+const cards = [
+  { n:"0 愚者 The Fool", m:"新的开始...", i:"img/00-TheFool.png" },
+  { n:"1 魔术师 The Magician", m:"创造力...", i:"img/01-TheMagician.png" },
+  { n:"2 女祭司 The High Priestess", m:"直觉...", i:"img/02-TheHighPriestess.png" },
+  { n:"3 皇后 The Empress", m:"丰饶...", i:"img/03-TheEmpress.png" },
+  { n:"4 皇帝 The Emperor", m:"权威...", i:"img/04-TheEmperor.png" },
+  { n:"5 教皇 The Hierophant", m:"传统...", i:"img/05-TheHierophant.png" },
+  { n:"6 恋人 The Lovers", m:"选择...", i:"img/06-TheLovers.png" },
+  { n:"7 战车 The Chariot", m:"意志...", i:"img/07-TheChariot.png" },
+  { n:"8 力量 Strength", m:"勇气...", i:"img/08-Strength.png" },
+  { n:"9 隐者 The Hermit", m:"内省...", i:"img/09-TheHermit.png" },
+  { n:"10 命运之轮 Wheel of Fortune", m:"转变...", i:"img/10-WheelOfFortune.png" },
+  { n:"11 正义 Justice", m:"公平...", i:"img/11-Justice.png" },
+  { n:"12 倒吊人 The Hanged Man", m:"牺牲...", i:"img/12-TheHangedMan.png" },
+  { n:"13 死神 Death", m:"结束...", i:"img/13-Death.png" },
+  { n:"14 节制 Temperance", m:"平衡...", i:"img/14-Temperance.png" },
+  { n:"15 恶魔 The Devil", m:"束缚...", i:"img/15-TheDevil.png" },
+  { n:"16 塔 The Tower", m:"突变...", i:"img/16-TheTower.png" },
+  { n:"17 星星 The Star", m:"希望...", i:"img/17-TheStar.png" },
+  { n:"18 月亮 The Moon", m:"幻觉...", i:"img/18-TheMoon.png" },
+  { n:"19 太阳 The Sun", m:"喜悦...", i:"img/19-TheSun.png" },
+  { n:"20 审判 Judgement", m:"觉醒...", i:"img/20-Judgement.png" },
+  { n:"21 世界 The World", m:"圆满...", i:"img/21-TheWorld.png" }
+];
+
+const pos = ["🌑 过去","🌗 现在","🌕 未来"];
+
+function drawCards(){
+  const s = [...cards].sort(_=>Math.random()-0.5).slice(0,3);
+  let h = "";
+  s.forEach((c,i)=>{
+    const r = Math.random()>0.5;
+    h += `<div class="card">
+      <img src="${c.i}" alt="${c.n}" onerror="this.style.display='none'">
+      <h2>${pos[i]}｜${c.n} ${r?'（逆位）':'（正位）'}</h2>
+      <p>${r ? '【逆位】'+c.m : '【正位】'+c.m}</p>
+    </div>`;
+  });
+  document.getElementById("box").innerHTML = h;
+}
+</script>
+</body>
+</html>
